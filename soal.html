@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz TIK</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI', sans-serif;}
+
+body{
+  background:linear-gradient(to bottom, #0b1020, #020617);
+  color:white;
+  overflow-x:hidden;
+}
+
+/* 🔥 BACKGROUND TAMBAHAN */
+body::before{
+  content:"";
+  position:fixed;
+  width:600px;
+  height:600px;
+  background:radial-gradient(circle, rgba(56,189,248,0.2), transparent);
+  top:-200px;
+  left:-200px;
+  z-index:-1;
+}
+body::after{
+  content:"";
+  position:fixed;
+  width:600px;
+  height:600px;
+  background:radial-gradient(circle, rgba(99,102,241,0.2), transparent);
+  bottom:-200px;
+  right:-200px;
+  z-index:-1;
+}
+
+/* 🔥 TOPBAR */
+.topbar{
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:10px 20px;
+  background:rgba(15,23,42,0.85);
+  backdrop-filter:blur(10px);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:999;
+}
+
+/* 🔥 TOMBOL DASHBOARD */
+.home-btn{
+  background:#38bdf8;
+  color:black;
+  padding:6px 12px;
+  border-radius:6px;
+  font-weight:bold;
+  cursor:pointer;
+  text-decoration:none;
+}
+
+.progress-wrap{
+  position:fixed;
+  top:45px;
+  width:100%;
+  height:4px;
+  background:rgba(255,255,255,0.1);
+}
+.progress{
+  height:100%;
+  width:0%;
+  background:#38bdf8;
+  transition:0.3s;
+}
+
+.container{
+  max-width:900px;
+  margin:100px auto;
+  padding:20px;
+}
+
+h1{
+  text-align:center;
+  margin-bottom:25px;
+  color:#38bdf8;
+}
+
+.card{
+  background:rgba(255,255,255,0.05);
+  border-left:5px solid #38bdf8;
+  padding:20px;
+  border-radius:12px;
+  margin-bottom:15px;
+  transition:0.3s;
+}
+
+.card.show{
+  animation:fadeUp 0.5s ease;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+.card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 10px 20px rgba(56,189,248,0.2);
+}
+
+.q{font-weight:bold;margin-bottom:10px;}
+
+.btn{
+  display:block;
+  width:100%;
+  padding:10px;
+  margin:6px 0;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  background:#1e293b;
+  color:white;
+  transition:0.2s;
+}
+.btn:hover{background:#334155;}
+
+.submit{
+  margin-top:20px;
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:#38bdf8;
+  color:black;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* POPUP */
+.popup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.8);
+  display:none;
+  align-items:center;
+  justify-content:center;
+}
+
+.popup-content{
+  background:#0f172a;
+  padding:40px;
+  border-radius:15px;
+  text-align:center;
+  box-shadow:0 0 40px rgba(56,189,248,0.4);
+}
+
+/* 🔥 TOMBOL DI POPUP */
+.popup-btn{
+  margin-top:15px;
+  padding:10px 15px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.btn-close{
+  background:#38bdf8;
+  color:black;
+}
+
+.btn-home{
+  background:#22c55e;
+  color:black;
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <div id="userInfo"></div>
+  <div id="progressText">0 / 10</div>
+  <a href="dashboard.html" class="home-btn">🏠 Dashboard</a>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress" id="progressBar"></div>
+</div>
+
+<div class="container">
+
+<h1>📝 QUIZ TIK 10 SOAL</h1>
+
+<!-- ✅ SOAL TETAP UTUH -->
+<div class="card">
+<div class="q">1. TIK adalah singkatan dari?</div>
+<button class="btn" onclick="answer(this,false)">Teknik Ilmu Komputer</button>
+<button class="btn" onclick="answer(this,false)">Teknologi Internet Komputer</button>
+<button class="btn" onclick="answer(this,true)">Teknologi Informasi dan Komunikasi</button>
+<button class="btn" onclick="answer(this,false)">Teknik Informasi Komunikasi</button>
+</div>
+
+<div class="card">
+<div class="q">2. Brainware adalah?</div>
+<button class="btn" onclick="answer(this,false)">Software komputer</button>
+<button class="btn" onclick="answer(this,true)">Manusia pengguna komputer</button>
+<button class="btn" onclick="answer(this,false)">Hardware komputer</button>
+<button class="btn" onclick="answer(this,false)">Jaringan internet</button>
+</div>
+
+<div class="card">
+<div class="q">3. Contoh hardware?</div>
+<button class="btn" onclick="answer(this,true)">Keyboard</button>
+<button class="btn" onclick="answer(this,false)">Windows</button>
+<button class="btn" onclick="answer(this,false)">Google Chrome</button>
+<button class="btn" onclick="answer(this,false)">Aplikasi Word</button>
+</div>
+
+<div class="card">
+<div class="q">4. Software adalah?</div>
+<button class="btn" onclick="answer(this,false)">Perangkat fisik</button>
+<button class="btn" onclick="answer(this,true)">Program komputer</button>
+<button class="btn" onclick="answer(this,false)">Jaringan listrik</button>
+<button class="btn" onclick="answer(this,false)">Monitor</button>
+</div>
+
+<div class="card">
+<div class="q">5. Internet adalah?</div>
+<button class="btn" onclick="answer(this,false)">Komputer tunggal</button>
+<button class="btn" onclick="answer(this,true)">Jaringan global</button>
+<button class="btn" onclick="answer(this,false)">Software editing</button>
+<button class="btn" onclick="answer(this,false)">Perangkat keras</button>
+</div>
+
+<div class="card">
+<div class="q">6. LAN kepanjangan dari?</div>
+<button class="btn" onclick="answer(this,true)">Local Area Network</button>
+<button class="btn" onclick="answer(this,false)">Large Access Network</button>
+<button class="btn" onclick="answer(this,false)">Local Application Node</button>
+<button class="btn" onclick="answer(this,false)">Link Area Node</button>
+</div>
+
+<div class="card">
+<div class="q">7. Fungsi TIK?</div>
+<button class="btn" onclick="answer(this,true)">Mempercepat komunikasi</button>
+<button class="btn" onclick="answer(this,false)">Memperlambat sistem</button>
+<button class="btn" onclick="answer(this,false)">Menghapus data</button>
+<button class="btn" onclick="answer(this,false)">Merusak komputer</button>
+</div>
+
+<div class="card">
+<div class="q">8. Contoh software?</div>
+<button class="btn" onclick="answer(this,true)">Microsoft Word</button>
+<button class="btn" onclick="answer(this,false)">Monitor</button>
+<button class="btn" onclick="answer(this,false)">Keyboard</button>
+<button class="btn" onclick="answer(this,false)">CPU</button>
+</div>
+
+<div class="card">
+<div class="q">9. Dampak negatif TIK?</div>
+<button class="btn" onclick="answer(this,false)">Belajar online</button>
+<button class="btn" onclick="answer(this,true)">Cybercrime</button>
+<button class="btn" onclick="answer(this,false)">Komunikasi cepat</button>
+<button class="btn" onclick="answer(this,false)">Efisiensi kerja</button>
+</div>
+
+<div class="card">
+<div class="q">10. Internet digunakan untuk?</div>
+<button class="btn" onclick="answer(this,false)">Mematikan komputer</button>
+<button class="btn" onclick="answer(this,true)">Mencari informasi</button>
+<button class="btn" onclick="answer(this,false)">Merusak sistem</button>
+<button class="btn" onclick="answer(this,false)">Menghapus data</button>
+</div>
+
+<button type="button" class="submit" onclick="submitQuiz(event)">
+  Lihat Hasil & Kirim ke Admin
+</button>
+
+</div>
+
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <h2 id="score">0</h2>
+    <p id="statusText">Nilai Kamu</p>
+
+    <button class="popup-btn btn-close" onclick="closePopup()">Tutup</button>
+    <button class="popup-btn btn-home" onclick="goHome()">Kembali ke Dashboard</button>
+  </div>
+</div>
+
+<script>
+
+let score = 0;
+let answered = 0;
+
+let nama = localStorage.getItem("user") || "Guest";
+let nim = localStorage.getItem("nim") || "-";
+document.getElementById("userInfo").innerText = nama + " | NIM: " + nim;
+
+function updateProgress(){
+  let persen = (answered/10)*100;
+  document.getElementById("progressBar").style.width = persen+"%";
+  document.getElementById("progressText").innerText = answered + " / 10";
+}
+
+function answer(btn, isCorrect){
+  if(btn.parentElement.classList.contains("done")) return;
+
+  let buttons = btn.parentElement.querySelectorAll("button");
+
+  buttons.forEach(b => {
+    b.disabled = true;
+    if(b.getAttribute("onclick").includes("true")){
+      b.style.background = "#22c55e";
+    }
+  });
+
+  if(isCorrect){
+    score++;
+  } else {
+    btn.style.background = "#ef4444";
+  }
+
+  btn.parentElement.classList.add("done");
+  answered++;
+  updateProgress();
+}
+
+function submitQuiz(event){
+
+  if(answered < 10){
+    alert("Jawab semua soal dulu!");
+    return;
+  }
+
+  let email = localStorage.getItem("email") || "Tidak ada";
+  let role = localStorage.getItem("role") || "Mahasiswa";
+
+  let status = score >= 7 ? "LULUS" : "BELUM LULUS";
+  localStorage.setItem("nilai", score.toString());
+localStorage.setItem("status", status);
+
+  document.getElementById("popup").style.display = "flex";
+  document.getElementById("score").innerText = score + " / 10";
+  document.getElementById("statusText").innerText = status;
+
+  let pesan = `HASIL QUIZ E-LEARNING
+
+Nama: ${nama}
+NIM: ${nim}
+Email: ${email}
+Role: ${role}
+Nilai: ${score}/10
+Status: ${status}`;
+
+  let nomorAdmin = "6289523144109";
+
+  window.open(
+    "https://wa.me/" + nomorAdmin + "?text=" + encodeURIComponent(pesan),
+    "_blank"
+  );
+}
+
+function closePopup(){
+  document.getElementById("popup").style.display = "none";
+}
+
+function goHome(){
+  window.location.href = "dashboard.html";
+}
+
+</script>
+
+</body>
+</html>

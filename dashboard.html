@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:'Segoe UI';
+  background:url('https://images.unsplash.com/photo-1518770660439-4636190af475') no-repeat center/cover;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* 🔥 LAYER GELAP */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:rgba(15,23,42,0.85);
+  z-index:-1;
+}
+
+/* 🔥 BACKGROUND HIDUP (PARTIKEL) */
+.bg-anim{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  z-index:-2;
+}
+
+.circle{
+  position:absolute;
+  border-radius:50%;
+  background:rgba(56,189,248,0.15);
+  animation:float 10s linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(100vh) scale(0.5);}
+  to{transform:translateY(-10vh) scale(1.2);}
+}
+
+/* 🔥 MENU */
+.menu-btn{
+  position:fixed;
+  top:15px;
+  right:15px;
+  background:#38bdf8;
+  color:black;
+  padding:8px 12px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+  z-index:999;
+  transition:0.2s;
+}
+
+.menu-btn:active{transform:scale(0.9);}
+
+.menu-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.7);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:1000;
+}
+
+.menu-box{
+  background:#0f172a;
+  padding:20px;
+  border-radius:12px;
+  width:260px;
+  text-align:center;
+  animation:popIn 0.25s ease;
+}
+
+@keyframes popIn{
+  from{transform:scale(0.7);opacity:0;}
+  to{transform:scale(1);opacity:1;}
+}
+
+.menu-box h3{
+  color:#38bdf8;
+  margin-bottom:10px;
+}
+
+.menu-box a{
+  display:block;
+  margin:10px 0;
+  color:white;
+  text-decoration:none;
+  padding:10px;
+  background:rgba(255,255,255,0.05);
+  border-radius:6px;
+  transition:0.25s;
+}
+
+.menu-box a:hover{
+  background:#38bdf8;
+  color:black;
+  transform:translateX(6px);
+  box-shadow:0 0 12px #38bdf8;
+}
+
+.menu-box button{
+  margin-top:10px;
+  width:100%;
+  padding:8px;
+  border:none;
+  border-radius:8px;
+  background:#38bdf8;
+  cursor:pointer;
+}
+
+/* 🔥 CONTENT */
+.container{
+  max-width:900px;
+  margin:100px auto;
+  padding:20px;
+  animation:fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+.header{
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.header h1{
+  background:linear-gradient(90deg,#9333ea,#3b82f6);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.card{
+  background:rgba(30,41,59,0.7);
+  padding:20px;
+  border-radius:12px;
+  margin-bottom:20px;
+  backdrop-filter:blur(6px);
+}
+
+.menu{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.menu .card{
+  text-align:center;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.menu .card:hover{
+  transform:scale(1.06) translateY(-5px);
+  box-shadow:0 12px 25px rgba(56,189,248,0.25);
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔥 BACKGROUND ANIMASI -->
+<div class="bg-anim" id="bg"></div>
+
+<div class="menu-btn" onclick="openMenu()">☰ Menu</div>
+
+<div class="menu-overlay" id="menu">
+  <div class="menu-box">
+    <h3>Navigasi</h3>
+    <a href="index.html">🏠 Dashboard</a>
+    <a href="materi.html">📚 Materi</a>
+    <a href="soal.html">📝 Soal</a>
+    <a href="#" onclick="logout()">🚪 Logout</a>
+    <button onclick="closeMenu()">Tutup</button>
+  </div>
+</div>
+
+<div class="container">
+
+<div class="header">
+  <h1>Elearning King Gowel</h1>
+  <p id="welcome"></p>
+</div>
+
+<div class="card">
+  <h3>👤 Informasi Pengguna</h3>
+  <p>Nama: <span id="nama"></span></p>
+  <p>Role: <span id="role"></span></p>
+  <p>NIM: <span id="nim"></span></p>
+  <p>Email: <span id="email"></span></p>
+</div>
+
+<div class="menu">
+  <div class="card" onclick="go('materi.html')">
+    <h3>📚 Materi</h3>
+    <p>Pelajari materi TIK</p>
+  </div>
+
+  <div class="card" onclick="go('soal.html')">
+    <h3>📝 Ujian</h3>
+    <p>Kerjakan soal dan lihat nilai</p>
+  </div>
+
+  <div class="card" onclick="go('progress.html')">
+  <h3>📊 Progress</h3>
+  <p>Lihat perkembangan belajar</p>
+</div>
+</div>
+
+</div>
+
+<script>
+
+/* 🔐 PROTEKSI */
+if(!localStorage.getItem("user")){
+  window.location.href = "index.html";
+}
+
+/* DATA USER */
+let nama = localStorage.getItem("user") || "User";
+let role = localStorage.getItem("role") || "Guest";
+let email = localStorage.getItem("email") || "Belum diisi";
+let nim = localStorage.getItem("nim") || "-";
+
+document.getElementById("nama").innerText = nama;
+document.getElementById("role").innerText = role;
+document.getElementById("email").innerText = email;
+document.getElementById("nim").innerText = nim;
+document.getElementById("welcome").innerText = "Selamat datang, " + nama + " 👋";
+
+/* NAVIGASI */
+function go(page){
+  document.body.style.opacity="0";
+  setTimeout(()=>{ window.location.href = page; },300);
+}
+
+function openMenu(){
+  let menu = document.getElementById("menu");
+  menu.style.display="flex";
+}
+
+function closeMenu(){
+  document.getElementById("menu").style.display="none";
+}
+
+function logout(){
+  localStorage.clear();
+  window.location.href = "index.html";
+}
+
+document.getElementById("menu").addEventListener("click", function(e){
+  if(e.target === this) closeMenu();
+});
+
+/* 🔥 GENERATE PARTIKEL */
+let bg = document.getElementById("bg");
+
+for(let i=0;i<25;i++){
+  let c = document.createElement("div");
+  c.classList.add("circle");
+
+  let size = Math.random()*60+20;
+  c.style.width = size+"px";
+  c.style.height = size+"px";
+  c.style.left = Math.random()*100+"%";
+  c.style.animationDuration = (Math.random()*10+5)+"s";
+
+  bg.appendChild(c);
+}
+
+</script>
+
+</body>
+</html>

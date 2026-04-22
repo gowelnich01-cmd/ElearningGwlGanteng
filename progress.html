@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Progress Belajar</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI';
+  background:linear-gradient(to bottom,#0b1020,#020617);
+  color:white;
+  text-align:center;
+}
+
+.container{
+  max-width:600px;
+  margin:100px auto;
+  padding:20px;
+}
+
+.card{
+  background:rgba(255,255,255,0.05);
+  padding:25px;
+  border-radius:12px;
+  backdrop-filter:blur(6px);
+  box-shadow:0 0 25px rgba(56,189,248,0.15);
+}
+
+h1{
+  color:#38bdf8;
+}
+
+.status{
+  margin-top:10px;
+  font-weight:bold;
+  font-size:18px;
+}
+
+.progress-bar{
+  width:100%;
+  height:20px;
+  background:#1e293b;
+  border-radius:10px;
+  overflow:hidden;
+  margin-top:20px;
+}
+
+.progress-fill{
+  height:100%;
+  width:0%;
+  background:#22c55e;
+  box-shadow:0 0 15px #22c55e;
+  transition:0.6s ease;
+}
+
+button{
+  margin-top:20px;
+  padding:10px 15px;
+  border:none;
+  border-radius:8px;
+  background:#38bdf8;
+  color:black;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover{
+  box-shadow:0 0 15px #38bdf8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="card">
+    <h1>📊 Progress Belajar</h1>
+
+    <p id="nama"></p>
+
+    <p>Nilai terakhir:</p>
+    <h2 id="nilai">0</h2>
+
+    <div class="status" id="status"></div>
+
+    <div class="progress-bar">
+      <div class="progress-fill" id="bar"></div>
+    </div>
+
+    <button onclick="back()">⬅ Kembali</button>
+  </div>
+</div>
+
+<script>
+
+/* 🔐 AMBIL DATA */
+let nama = localStorage.getItem("user") || "User";
+let nilai = parseInt(localStorage.getItem("nilai")) || 0;
+let status = localStorage.getItem("status");
+
+/* tampilkan */
+document.getElementById("nama").innerText = nama;
+document.getElementById("nilai").innerText = nilai + "/10";
+
+/* 🔥 STATUS SINKRON */
+let statusText = status 
+  ? status + (status === "LULUS" ? " ✅" : " ❌")
+  : (nilai >= 7 ? "LULUS ✅" : "BELUM LULUS ❌");
+
+let warna = (status === "LULUS" || nilai >= 7) ? "#22c55e" : "#ef4444";
+
+document.getElementById("status").innerText = statusText;
+document.getElementById("status").style.color = warna;
+
+/* 🔥 PROGRESS */
+let persen = (nilai/10)*100;
+document.getElementById("bar").style.width = persen + "%";
+
+/* NAVIGASI */
+function back(){
+  window.location.href = "dashboard.html";
+}
+
+</script>
+
+</body>
+</html>
